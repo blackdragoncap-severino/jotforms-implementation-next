@@ -1,0 +1,50 @@
+
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: digital-signature
+  labels:
+    app: digital-signature
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: digital-signature
+  template:
+    metadata:
+      labels:
+        app: digital-signature
+    spec:
+      containers:
+        - name: web
+          image: ghcr.io/your/repo:latest
+          imagePullPolicy: IfNotPresent
+          ports:
+            - containerPort: 3000
+          env:
+            - name: NODE_ENV
+              value: "production"
+            - name: LOG_LEVEL
+              valueFrom:
+                configMapKeyRef: { name: digital-signature-config, key: LOG_LEVEL }
+            - name: PUBLIC_LOG_LEVEL
+              valueFrom:
+                configMapKeyRef: { name: digital-signature-config, key: PUBLIC_LOG_LEVEL }
+            - name: PROVIDER
+              valueFrom:
+                configMapKeyRef: { name: digital-signature-config, key: PROVIDER }
+            - name: DOCUSIGN_INTEGRATION_KEY
+              valueFrom:
+                secretKeyRef: { name: digital-signature-secrets, key: DOCUSIGN_INTEGRATION_KEY }
+            - name: DOCUSIGN_USER_ID
+              valueFrom:
+                secretKeyRef: { name: digital-signature-secrets, key: DOCUSIGN_USER_ID }
+            - name: DOCUSIGN_ACCOUNT_ID
+              valueFrom:
+                secretKeyRef: { name: digital-signature-secrets, key: DOCUSIGN_ACCOUNT_ID }
+            - name: DOCUSIGN_PRIVATE_KEY_BASE64
+              valueFrom:
+                secretKeyRef: { name: digital-signature-secrets, key: DOCUSIGN_PRIVATE_KEY_BASE64 }
+            - name: JOTFORM_API_KEY
+              valueFrom:
+                secretKeyRef: { name: digital-signature-secrets, key: JOTFORM_API_KEY }

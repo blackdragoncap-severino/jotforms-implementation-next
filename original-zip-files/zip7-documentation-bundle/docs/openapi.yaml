@@ -1,0 +1,29 @@
+
+openapi: 3.0.3
+info:
+  title: Digital Signature API
+  version: 1.0.0
+paths:
+  /api/config:
+    get:
+      summary: Get UI runtime configuration
+      responses:
+        '200': { description: OK }
+  /api/docusign/envelopes:
+    post:
+      summary: Create an envelope
+      requestBody: { required: true }
+      responses:
+        '200': { description: OK }
+  /api/docusign/recipient-view:
+    post:
+      summary: Create a recipient view URL
+      requestBody: { required: true }
+      responses:
+        '200': { description: OK }
+  /api/jotform/forms:
+    post:
+      summary: Create a Jotform form with embedded PDF
+      requestBody: { required: true }
+      responses:
+        '200': { description: OK }

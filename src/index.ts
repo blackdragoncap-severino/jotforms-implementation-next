@@ -1,0 +1,1 @@
+export const info='Full merged project placeholder';

@@ -1,0 +1,8 @@
+{
+  "/_not-found/page": "app/_not-found/page.js",
+  "/api/config/route": "app/api/config/route.js",
+  "/api/docusign/envelopes/route": "app/api/docusign/envelopes/route.js",
+  "/api/docusign/recipient-view/route": "app/api/docusign/recipient-view/route.js",
+  "/api/jotform/forms/route": "app/api/jotform/forms/route.js",
+  "/page": "app/page.js"
+}

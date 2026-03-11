@@ -1,0 +1,7 @@
+
+apiVersion: v2
+name: digital-signature
+description: A Helm chart for the digital-signature Next.js app
+type: application
+version: 0.1.0
+appVersion: "1.0.0"
